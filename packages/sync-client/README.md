@@ -61,8 +61,8 @@ This package is **not** a drop-in for any app. A consuming app must be:
 | Requirement | Why |
 |---|---|
 | **A PowerSync app** | The package *is* PowerSync — it returns a `PowerSyncDatabase` and a `PowerSyncBackendConnector`. You need a running PowerSync service + a Postgres-backed API. |
-| **A web app (browser)** | `createSyncClient` uses `@powersync/web` (WASM SQLite). Native iOS/Android is **not supported yet** — it would need a separate open-factory variant. |
-| **Expo / React-Native-shaped** | `SyncStatusIndicator` renders `react-native` components, and `react-native` is a required peer dep. It works in an Expo web app today. Plain web-React apps (Vite/Next/Redwood) can use `createSyncClient` + `createConnector`, but **not** `SyncStatusIndicator` without `react-native-web`. |
+| **Web or native (Expo)** | `createSyncClient` auto-selects the engine per platform: `@powersync/web` (WASM SQLite) on web, `@powersync/op-sqlite` on native iOS/Android. Same import either way — Metro picks the right file. Native requires a **dev build** (it does not run in Expo Go). |
+| **Expo / React-Native-shaped** | `SyncStatusIndicator` renders `react-native` components, and `react-native` is a required peer dep. Works in Expo on both web and native. Plain web-React apps (Vite/Next/Redwood) can use `createSyncClient` + `createConnector`, but **not** `SyncStatusIndicator` without `react-native-web`. |
 | **A backend following the REST contract** | See [Backend contract](#backend-contract). Backends with a different shape (e.g. GraphQL) must hand-roll their own connector. |
 
 ---
@@ -75,11 +75,26 @@ expo install @offline-expo/sync-client
 ```
 
 ### Peer dependencies
-Install these in the consuming app too (versions should match its Expo SDK):
+Always install the shared peers (versions should match your Expo SDK):
 
 ```bash
-npx expo install @powersync/common @powersync/react @powersync/web react react-native
+npx expo install @powersync/common @powersync/react react react-native
 ```
+
+Then install the SQLite engine for the platform(s) you target:
+
+```bash
+# Web
+npx expo install @powersync/web
+
+# Native (iOS/Android)
+npx expo install @powersync/react-native @powersync/op-sqlite
+npx expo install @op-engineering/op-sqlite@^15   # pin ^15: the range @powersync/op-sqlite supports
+```
+
+> A web-only app installs the web engine; a native-only app installs the native ones; a
+> universal app installs both. The engine packages are **optional peer deps** — you'll see a
+> peer warning for the one(s) you skip, which is expected.
 
 <details>
 <summary>Installing from a local tarball instead (unpublished / pre-release)</summary>
@@ -100,8 +115,10 @@ npm install /path/to/offline-expo-sync-client-0.1.0.tgz
 
 ## App-side setup
 
-The package is the client library; the app still needs a little environment setup PowerSync's
-web SDK depends on.
+The package is the client library; the app still needs a little platform-specific environment
+setup that PowerSync depends on. Do the section(s) for the platform(s) you target.
+
+### Web
 
 **1. Serve the WASM workers** — add a postinstall step so the workers land in `public/`:
 ```jsonc
@@ -141,6 +158,28 @@ import '@azure/core-asynciterator-polyfill';
 
 > Metro package-exports must be enabled to resolve `@powersync/web/umd`. It's **on by default
 > in Expo SDK 57+**; on older SDKs set `config.resolver.unstable_enablePackageExports = true`.
+
+### Native (iOS/Android)
+
+No WASM workers, no `copy-assets`, no cross-origin headers — OP-SQLite runs in-process.
+
+**1. Use a dev build, not Expo Go.** OP-SQLite is a native module, so run a custom dev client:
+```bash
+npx expo prebuild
+npx expo run:ios      # or run:android
+```
+
+**2. Metro config** — OP-SQLite recommends a small tweak to avoid build issues; see the
+[PowerSync RN metro-config notes](https://github.com/powersync-ja/powersync-js/tree/main/packages/react-native#metro-config-optional).
+
+**3. Async-iterator polyfill** — same as web, import once in your entrypoint:
+```ts
+import '@azure/core-asynciterator-polyfill';
+```
+
+> The `createSyncClient` import is identical on both platforms — Metro resolves the web engine
+> on web and OP-SQLite on native automatically. Everything else (schema, connector,
+> `SyncProvider`, `SyncStatusIndicator`) is shared.
 
 ---
 
@@ -327,10 +366,9 @@ A matching self-hostable backend + PowerSync stack lives in `powersync/` in this
 
 ## Limitations / not yet
 
-- **Web only.** No native iOS/Android target yet.
-- **React-Native-coupled UI.** `SyncStatusIndicator` and the `react-native` peer dep tie the
-  full package to Expo/RN. The core (`createSyncClient` + `createConnector`) is framework-neutral
-  web JS and can run in any web-React app.
+- **Native needs a dev build.** OP-SQLite is a native module, so native targets require
+  `expo prebuild` + a custom dev client — it won't run in Expo Go. (Web runs anywhere.)
+- **op-sqlite version range.** `@powersync/op-sqlite` currently supports `@op-engineering/op-sqlite ^13–15`; pin to `^15`, not latest.
 - **One backend convention.** Non-REST backends (e.g. GraphQL) need a custom connector.
 
 ---
