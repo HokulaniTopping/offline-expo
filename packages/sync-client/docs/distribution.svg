@@ -1,5 +1,5 @@
 <svg width="680" viewBox="0 0 680 400" role="img" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
-  <title>What downloads when someone installs @offline-expo/sync-client</title>
+  <title>What downloads when someone installs @purplemaia/sync-client</title>
   <desc>The compiled dist folder, package.json and README download into a consumer's app; source, config, the demo app and backend stay in the repo; peer dependencies are installed separately by the consumer.</desc>
 
   <g>

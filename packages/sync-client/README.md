@@ -1,4 +1,4 @@
-# @offline-expo/sync-client
+# @purplemaia/sync-client
 
 Reusable offline-first sync layer for company apps, built on [PowerSync](https://docs.powersync.com/).
 It gives you a local-first SQLite database, a REST upload connector, and a sync-status
@@ -16,12 +16,12 @@ Already a PowerSync web/Expo app with a REST backend (see [Requirements](#requir
 Adding offline sync is an install plus a few lines:
 
 ```bash
-expo install @offline-expo/sync-client
+expo install @purplemaia/sync-client
 npx expo install @powersync/common @powersync/react @powersync/web react react-native
 ```
 
 ```tsx
-import { createSyncClient, createConnector, SyncProvider } from '@offline-expo/sync-client';
+import { createSyncClient, createConnector, SyncProvider } from '@purplemaia/sync-client';
 import { AppSchema } from './schema';
 
 const db = createSyncClient(AppSchema, { dbFilename: 'myapp.db' });
@@ -50,7 +50,7 @@ When you install this package you get only the compiled `dist/` (plus `package.j
 `README.md`) — the green box below. The source, demo app, and backend stay in the repo, and
 peer dependencies are yours to provide.
 
-<img src="https://raw.githubusercontent.com/HokulaniTopping/offline-expo/main/packages/sync-client/docs/distribution.svg" alt="What downloads when you install @offline-expo/sync-client: the compiled dist/ folder, package.json and README download into your app; source, config, the demo app and Docker backend stay in the repo; react, react-native and the @powersync/* packages are installed separately as peer dependencies." width="680">
+<img src="https://raw.githubusercontent.com/HokulaniTopping/offline-expo/main/packages/sync-client/docs/distribution.svg" alt="What downloads when you install @purplemaia/sync-client: the compiled dist/ folder, package.json and README download into your app; source, config, the demo app and Docker backend stay in the repo; react, react-native and the @powersync/* packages are installed separately as peer dependencies." width="680">
 
 ---
 
@@ -70,8 +70,8 @@ This package is **not** a drop-in for any app. A consuming app must be:
 ## Installation
 
 ```bash
-expo install @offline-expo/sync-client
-# or: npm install @offline-expo/sync-client
+expo install @purplemaia/sync-client
+# or: npm install @purplemaia/sync-client
 ```
 
 ### Peer dependencies
@@ -102,8 +102,8 @@ npx expo install @op-engineering/op-sqlite@^15   # pin ^15: the range @powersync
 If you're testing an unpublished build, install the packed tarball directly:
 
 ```bash
-npm install /path/to/offline-expo-sync-client-0.1.0.tgz
-# or: pnpm add /path/to/offline-expo-sync-client-0.1.0.tgz
+npm install /path/to/purplemaia-sync-client-0.1.0.tgz
+# or: pnpm add /path/to/purplemaia-sync-client-0.1.0.tgz
 ```
 
 > ⚠️ Use `npm`/`pnpm`, **not** `npx expo install`, for a *local* `.tgz` — `expo install`
@@ -208,7 +208,7 @@ export type ItemRecord = Database['items'];
 ### 2. Create the client
 ```ts
 // lib/powersync/client.ts
-import { createSyncClient } from '@offline-expo/sync-client';
+import { createSyncClient } from '@purplemaia/sync-client';
 import { AppSchema } from './schema';
 
 export const powersync = createSyncClient(AppSchema, { dbFilename: 'myapp.db' });
@@ -217,7 +217,7 @@ export const powersync = createSyncClient(AppSchema, { dbFilename: 'myapp.db' })
 ### 3. Create the connector
 ```ts
 // lib/powersync/connector.ts
-import { createConnector } from '@offline-expo/sync-client';
+import { createConnector } from '@purplemaia/sync-client';
 
 export const connector = createConnector({
   backendUrl: process.env.EXPO_PUBLIC_BACKEND_URL ?? 'http://localhost:8081',
@@ -248,7 +248,7 @@ lifecycle — so `useQuery`, `useStatus`, and `SyncStatusIndicator` just work. W
 ```tsx
 // App.tsx
 import { View } from 'react-native';
-import { SyncProvider } from '@offline-expo/sync-client';
+import { SyncProvider } from '@purplemaia/sync-client';
 import { powersync } from './lib/powersync/client';
 import { connector } from './lib/powersync/connector';
 
@@ -271,7 +271,7 @@ exactly what it does under the hood:
 ```tsx
 import { PowerSyncContext } from '@powersync/react';
 import { useEffect } from 'react';
-import { SyncStatusIndicator } from '@offline-expo/sync-client';
+import { SyncStatusIndicator } from '@purplemaia/sync-client';
 
 useEffect(() => {
   powersync.connect(connector);
@@ -375,7 +375,7 @@ A matching self-hostable backend + PowerSync stack lives in `powersync/` in this
 
 ## Publishing (maintainers)
 
-Published to the public npm registry as `@offline-expo/sync-client`.
+Published to the public npm registry as `@purplemaia/sync-client`.
 
 ```bash
 cd packages/sync-client
@@ -385,6 +385,6 @@ npm publish                # prepack runs clean + build; publishConfig makes it 
 
 - `prepack` rebuilds `dist/` automatically, and `files: ["dist"]` keeps the published tarball
   to the compiled output (see [What installs](#what-installs)).
-- First publish requires the `@offline-expo` scope/org to exist on npm and your account to
+- First publish requires the `@purplemaia` scope/org to exist on npm and your account to
   have publish rights to it (`npm login` first).
 - Verify before shipping with `npm publish --dry-run` (prints the exact file list).
