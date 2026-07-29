@@ -1,5 +1,5 @@
 {
-  "name": "@offline-expo/sync-client",
+  "name": "@purplemaia/sync-client",
   "version": "0.1.0",
   "description": "Reusable offline-first sync layer (PowerSync) for company apps: local-first database client, REST upload connector, and sync-status UI.",
   "license": "MIT",
@@ -45,7 +45,20 @@
     "@powersync/common": "^1.57.0",
     "@powersync/react": "^1.10.0",
     "@powersync/web": "^1.38.0",
+    "@powersync/react-native": "^1.35.0",
+    "@powersync/op-sqlite": "^0.9.0",
+    "@op-engineering/op-sqlite": "^15.0.0",
     "react": ">=18",
     "react-native": ">=0.76"
+  },
+  "peerDependenciesMeta": {
+    "@powersync/web": { "optional": true },
+    "@powersync/react-native": { "optional": true },
+    "@powersync/op-sqlite": { "optional": true },
+    "@op-engineering/op-sqlite": { "optional": true }
+  },
+  "devDependencies": {
+    "@powersync/op-sqlite": "^0.9.15",
+    "@powersync/react-native": "^1.35.9"
   }
 }

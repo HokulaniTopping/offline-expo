@@ -1,13 +1,16 @@
 {
-  "name": "@offline-expo/notes",
+  "name": "@purplemaia/notes",
   "version": "1.0.0",
   "main": "index.ts",
   "dependencies": {
     "@azure/core-asynciterator-polyfill": "^1.0.2",
     "@expo/metro-runtime": "~57.0.2",
-    "@offline-expo/sync-client": "*",
+    "@purplemaia/sync-client": "*",
+    "@op-engineering/op-sqlite": "^15.0.0",
     "@powersync/common": "^1.57.0",
+    "@powersync/op-sqlite": "^0.9.15",
     "@powersync/react": "^1.10.0",
+    "@powersync/react-native": "^1.35.9",
     "@powersync/web": "^1.38.6",
     "expo": "~57.0.1",
     "expo-crypto": "~57.0.0",
