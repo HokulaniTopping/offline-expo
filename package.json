@@ -6,7 +6,7 @@
     "apps/*"
   ],
   "scripts": {
-    "start": "npm run web --workspace=@purplemaia/notes",
-    "web": "npm run web --workspace=@purplemaia/notes"
+    "start": "npm run web --workspace=@hokulanitopping/notes",
+    "web": "npm run web --workspace=@hokulanitopping/notes"
   }
 }
