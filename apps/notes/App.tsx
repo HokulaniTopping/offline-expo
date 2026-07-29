@@ -1,7 +1,7 @@
 import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, View } from 'react-native';
 
-import { SyncProvider } from '@purplemaia/sync-client';
+import { SyncProvider } from '@hokulanitopping/sync-client';
 import { connector } from './lib/powersync/connector';
 import { powersync } from './lib/powersync/client';
 import { NotesScreen } from './screens/NotesScreen';
