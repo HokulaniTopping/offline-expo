@@ -82,7 +82,11 @@ export function SyncStatusCard() {
         </Text>
       </View>
 
-      {pending === 0 && status.hasSynced ? (
+      {pending > 0 ? (
+        <View style={styles.backendRow}>
+          <Text style={styles.backendText}>✓ Saved on your device</Text>
+        </View>
+      ) : status.hasSynced ? (
         <View style={styles.backendRow}>
           <Text style={styles.backendText}>✓ Changes saved in backend</Text>
         </View>
