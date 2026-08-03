@@ -81,6 +81,12 @@ export function SyncStatusCard() {
             : '✓ All changes synced'}
         </Text>
       </View>
+
+      {pending === 0 && status.hasSynced ? (
+        <View style={styles.backendRow}>
+          <Text style={styles.backendText}>✓ Changes saved in backend</Text>
+        </View>
+      ) : null}
     </View>
   );
 }
@@ -117,4 +123,6 @@ const styles = StyleSheet.create({
   meta: { marginTop: 6, fontSize: 13, color: '#5a6472' },
   pending: { marginTop: 12, paddingVertical: 8, paddingHorizontal: 12, borderRadius: 9, alignSelf: 'flex-start' },
   pendingText: { fontSize: 14, fontWeight: '600' },
+  backendRow: { marginTop: 8 },
+  backendText: { fontSize: 13, fontWeight: '600', color: '#2e7d4c' },
 });
